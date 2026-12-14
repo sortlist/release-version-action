@@ -37,4 +37,4 @@ compute_version() {
 
 version="$(compute_version "$1" "$2" "$3")"
 
-echo "::set-output name=version::$version"
+echo "version=$version" >> "$GITHUB_OUTPUT"
