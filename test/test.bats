@@ -1,6 +1,7 @@
 #!/usr/bin/env bats
 
 GIT_LIST_TAGS_COMMAND="git tag --list"
+GITHUB_OUTPUT="$(mktemp)"
 source "${BATS_TEST_DIRNAME}/../version.sh" >/dev/null 2>/dev/null
 
 rand_prefix() {
@@ -87,4 +88,9 @@ teardown() {
 
   [ $status -eq 0 ]
   [ "$output" = "${base_part}.2-1" ]
+}
+
+@test "writes the version to GITHUB_OUTPUT" {
+  run grep -E '^version=.+$' "$GITHUB_OUTPUT"
+  [ "$status" -eq 0 ]
 }
